@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">Editar Producto</h3>
+<form method="POST" enctype="multipart/form-data">
+  <div class="mb-2">
+    <label class="form-label">Nombre</label>
+    <input name="nombre" class="form-control" value="{{ item['nombre'] }}" required>
+  </div>
+  <div class="mb-2">
+    <label class="form-label">Precio</label>
+    <input name="precio" class="form-control" value="{{ item['precio'] }}" required>
+  </div>
+  <div class="mb-2">
+    <label class="form-label">Costo</label>
+    <input name="costo" class="form-control" value="{{ item['costo'] or 0.0 }}">
+  </div>
+  <div class="mb-2">
+    <label class="form-label">Imagen (dejar vacío para mantener)</label>
+    <input type="file" name="imagen" class="form-control">
+  </div>
+  <button class="btn btn-primary">Guardar</button>
+  <a class="btn btn-secondary" href="{{ url_for('admin_menu') }}">Cancelar</a>
+</form>
+{% endblock %}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ticket - {{ business_name }}</title>
+    <style>
+      body { font-family: Arial, sans-serif; padding:20px; }
+      .ticket { max-width:400px; margin:0 auto; border:1px dashed #333; padding:16px; }
+      .center { text-align:center }
+      .items { width:100%; margin-top:12px; border-collapse: collapse; }
+      .items td, .items th { padding:6px 0; }
+      .total { font-weight:bold; font-size:1.2em; }
+      @media print { .no-print { display:none } }
+    </style>
+  </head>
+  <body>
+    <div class="ticket">
+      <div class="center">
+        <h3>{{ business_name }}</h3>
+        <div>{{ business_address }}</div>
+        <hr>
+      </div>
+
+      <div>
+        <div><strong>Atendido por:</strong> {{ attendant }}</div>
+        <div><strong>Mesa:</strong> {{ orden['mesa'] }}</div>
+        <div><strong>Fecha / Hora:</strong> {{ orden['fecha'] }}</div>
+      </div>
+
+      <table class="items">
+        <thead>
+          <tr><th>Producto</th><th style="text-align:right">Precio</th></tr>
+        </thead>
+        <tbody>
+          {% for d in detalles %}
+          <tr>
+            <td>{{ d['producto'] }}</td>
+            <td style="text-align:right">${{ '%.2f'|format(d['precio'] or 0.0) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div style="margin-top:12px; text-align:right">
+        <div class="total">Total: ${{ '%.2f'|format(orden['total'] or 0.0) }}</div>
+      </div>
+
+      <p class="center" style="margin-top:18px">Gracias por su preferencia, vuelva pronto</p>
+
+      <div class="center no-print" style="margin-top:12px">
+        <button onclick="window.print()" class="btn btn-primary">Imprimir</button>
+      </div>
+    </div>
+  </body>
+</html>

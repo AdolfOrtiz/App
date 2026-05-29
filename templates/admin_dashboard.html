@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">Panel Administrador</h3>
+<div class="row">
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h5>Total ventas</h5>
+      <div class="display-6">${{ '%.2f'|format(total_ventas) }}</div>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <h5>Ventas últimos días</h5>
+    <ul class="list-group">
+      {% for v in ventas_por_dia %}
+      <li class="list-group-item d-flex justify-content-between">{{ v['dia'] }}<span>${{ '%.2f'|format(v['total'] or 0.0) }}</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+
+<h5 class="mt-4">Top productos</h5>
+<ul class="list-group">
+  {% for p in top_productos %}
+  <li class="list-group-item d-flex justify-content-between">{{ p['producto'] }} <span>{{ p['veces'] }} ventas — ${{ '%.2f'|format(p['total'] or 0.0) }}</span></li>
+  {% endfor %}
+</ul>
+{% endblock %}

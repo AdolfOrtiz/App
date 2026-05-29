@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">Órdenes</h3>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Mesa</th>
+      <th>Estado</th>
+      <th>Total</th>
+      <th>Fecha</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for o in ordenes %}
+    <tr>
+      <td>{{ o['id'] }}</td>
+      <td>{{ o['mesa'] }}</td>
+      <td>{{ o['estado'] }}</td>
+      <td>${{ '%.2f'|format(o['total'] or 0.0) }}</td>
+      <td>{{ o['fecha'] }}</td>
+      <td><a class="btn btn-sm btn-outline-primary" href="{{ url_for('ver_orden', orden_id=o['id']) }}">Ver</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

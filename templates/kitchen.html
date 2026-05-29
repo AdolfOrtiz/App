@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">Vista de Cocina</h3>
+<table class="table">
+  <thead><tr><th>#</th><th>Mesa</th><th>Detalle</th><th>Tomado por</th><th></th></tr></thead>
+  <tbody>
+    {% for o in ordenes %}
+    <tr>
+      <td>{{ o['id'] }}</td>
+      <td>{{ o['mesa'] }}</td>
+      <td>
+        {% for d in (o.get('detalles') or []) %}
+          <div>{{ d['producto'] }} - {{ d['notas'] }}</div>
+        {% endfor %}
+      </td>
+      <td>{{ o['tomado_por'] or '—' }}</td>
+      <td>
+        <form method="POST" action="{{ url_for('kitchen_ready', orden_id=o['id']) }}">
+          <div class="input-group">
+            <input name="mensaje" class="form-control" placeholder="Mensaje al salón (opcional)">
+            <button class="btn btn-success">Listo</button>
+          </div>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

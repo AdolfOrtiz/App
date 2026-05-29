@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">Orden #{{ orden['id'] }}</h3>
+<div class="mb-3">
+  <strong>Mesa:</strong> {{ orden['mesa'] }}<br>
+  <strong>Estado:</strong> {{ orden['estado'] }}
+</div>
+<table class="table">
+  <thead><tr><th>Producto</th><th>Notas</th><th>Precio</th></tr></thead>
+  <tbody>
+    {% for d in detalles %}
+    <tr>
+      <td>{{ d['producto'] }}</td>
+      <td>{{ d['notas'] }}</td>
+      <td>${{ '%.2f'|format(d['precio'] or 0.0) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  <tfoot>
+    <tr><th></th><th>Total</th><th>${{ '%.2f'|format(orden['total'] or 0.0) }}</th></tr>
+  </tfoot>
+</table>
+
+<form method="POST" action="{{ url_for('cambiar_estado', orden_id=orden['id']) }}">
+  <div class="input-group mb-3" style="max-width:400px;">
+    <select name="estado" class="form-select">
+      <option value="abierta" {% if orden['estado']=='abierta' %}selected{% endif %}>Abierta</option>
+      <option value="preparando" {% if orden['estado']=='preparando' %}selected{% endif %}>Preparando</option>
+      <option value="lista" {% if orden['estado']=='lista' %}selected{% endif %}>Lista</option>
+      <option value="pagada" {% if orden['estado']=='pagada' %}selected{% endif %}>Pagada</option>
+    </select>
+    <button class="btn btn-primary">Cambiar</button>
+  </div>
+</form>
+
+<a class="btn btn-secondary" href="{{ url_for('ordenes') }}">Volver a órdenes</a>
+{% if session.get('user') and session.get('user').get('rol') in ['mesero','admin'] %}
+  <a class="btn btn-primary ms-2" target="_blank" href="{{ url_for('print_ticket', orden_id=orden['id']) }}">Imprimir Ticket</a>
+{% endif %}
+{% if session.get('user') and session.get('user').get('rol') in ['caja','admin','encargado'] %}
+  <form method="POST" action="{{ url_for('pagar_orden', orden_id=orden['id']) }}" style="display:inline">
+    <button class="btn btn-success ms-2">Marcar como pagada</button>
+  </form>
+{% endif %}
+{% if orden['mensaje'] %}
+  <div class="mt-3 alert alert-info">Mensaje cocina: {{ orden['mensaje'] }}</div>
+{% endif %}
+{% endblock %}

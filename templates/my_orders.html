@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">Mis Órdenes</h3>
+<table class="table">
+  <thead><tr><th>#</th><th>Mesa</th><th>Estado</th><th>Total</th><th>Mensaje Cocina</th><th></th></tr></thead>
+  <tbody>
+    {% for o in ordenes %}
+    <tr>
+      <td>{{ o['id'] }}</td>
+      <td>{{ o['mesa'] }}</td>
+      <td>{{ o['estado'] }}</td>
+      <td>${{ '%.2f'|format(o['total'] or 0.0) }}</td>
+      <td>
+        {% if o['mensaje'] and o['notificado']==0 %}
+          <div class="alert alert-warning">{{ o['mensaje'] }}</div>
+        {% elif o['mensaje'] %}
+          <div class="text-muted">{{ o['mensaje'] }}</div>
+        {% else %}
+          —
+        {% endif %}
+      </td>
+      <td>
+        <a class="btn btn-sm btn-outline-primary" href="{{ url_for('ver_orden', orden_id=o['id']) }}">Ver</a>
+        {% if o['mensaje'] and o['notificado']==0 %}
+        <form method="POST" action="{{ url_for('ack_order', orden_id=o['id']) }}" style="display:inline">
+          <button class="btn btn-sm btn-success">Marcar leído</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

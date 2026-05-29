@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">Menú</h3>
+<div class="row">
+  {% for item in menu %}
+  <div class="col-6 col-md-3 mb-3">
+    <div class="card h-100">
+      {% if item['imagen'] %}
+      <img src="/static/uploads/{{ item['imagen'] }}" class="card-img-top" style="height:120px; object-fit:cover;">
+      {% endif %}
+      <div class="card-body">
+        <h5 class="card-title">{{ item['nombre'] }}</h5>
+        <p class="card-text">${{ '%.2f'|format(item['precio']) }}</p>
+        <form action="{{ url_for('pedir') }}" method="POST">
+          <input type="hidden" name="id" value="{{ item['id'] }}">
+          <input type="text" name="mesa" class="form-control mb-2" placeholder="Mesa (opcional)">
+          <input type="text" name="notas" class="form-control mb-2" placeholder="Notas...">
+          <button class="btn btn-primary w-100">Pedir</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

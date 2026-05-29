@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">Reporte Diario</h3>
+<form method="GET" class="row g-2 mb-3">
+  <div class="col-auto">
+    <input type="date" name="date" class="form-control" value="{{ date }}">
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-primary">Ver</button>
+  </div>
+  <div class="col-auto">
+    <a class="btn btn-outline-secondary" href="{{ url_for('admin_report_pdf', date=date) }}">Descargar PDF</a>
+  </div>
+</form>
+<div class="card p-3">
+  <div><strong>Total ventas:</strong> ${{ '%.2f'|format(total) }}</div>
+  <div><strong>Total costo:</strong> ${{ '%.2f'|format(total_cost) }}</div>
+  <div class="mt-2"><strong>GANANCIA:</strong> ${{ '%.2f'|format(profit) }}</div>
+</div>
+{% endblock %}
